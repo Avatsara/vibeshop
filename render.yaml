@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vibeshop-scraper
+    env: node
+    plan: free
+    buildCommand: npm install && npx playwright install --with-deps
+    startCommand: npm run refresh:catalog
+    autoDeploy: false
+    envVars:
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_PUBLIC_BASE_URL
+        sync: false
+cron:
+  - name: vibeshop-weekly-refresh
+    schedule: "0 3 * * 0"
+    command: npm run refresh:catalog
+    service: vibeshop-scraper

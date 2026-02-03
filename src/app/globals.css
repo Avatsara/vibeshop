@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+}
+
+.vibe-gradient {
+  background: radial-gradient(circle at top left, #f7e3cf 0%, #f2efe8 45%, #f8f1e7 100%);
+}
+
+.grid-mask {
+  background-image: radial-gradient(#0000001f 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at 30% 20%, black 0, transparent 65%);
+}
